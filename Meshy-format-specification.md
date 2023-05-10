@@ -90,7 +90,7 @@ Node Animation
 
 ## Protocol buffer format
 
-This section contains a detailed description of each protocol buffer message used by Meshy file format. Raw definition compatible with Google proto3 format can be found here: **LINK DO PLIKU Z PROTO**.
+This section contains a detailed description of each protocol buffer message used by Meshy file format. Raw definition compatible with Google proto3 format can be found here: [PROTO Model](https://github.com/mechanistry/meshy/blob/main/proto/model.proto).
 
 More information about Google Protocol Buffers are available in official documentation and can be found at: [https://protobuf.dev/programming-guides/proto3/](https://protobuf.dev/programming-guides/proto3/).
 
