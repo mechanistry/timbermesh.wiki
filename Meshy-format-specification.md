@@ -1,26 +1,3 @@
-<!-----
-
-Yay, no errors, warnings, or alerts!
-
-Conversion time: 0.909 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β34
-* Wed May 10 2023 04:55:41 GMT-0700 (PDT)
-* Source doc: Untitled document
------>
-
-
-
 # Meshy format specification
 
 
@@ -117,7 +94,7 @@ This section contains a detailed description of each protocol buffer message use
 
 More information about Google Protocol Buffers are available in official documentation and can be found at: [https://protobuf.dev/programming-guides/proto3/](https://protobuf.dev/programming-guides/proto3/).
 
-All string literals within a file are case sensitive and should be encoded in UTF-8 standard. \
+All string literals within a file are case sensitive and should be encoded in UTF-8 standard. 
 
 
 
