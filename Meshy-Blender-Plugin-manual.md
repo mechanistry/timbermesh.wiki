@@ -10,7 +10,7 @@ Detailed information about Meshy file format can be found here: [https://github.
 
 ## Requirements
 
-Meshy Blender Plugin is compatible with Blender version **2.80 **and later. For the best experience we strongly recommend using stable branches of Blender. Using experimental or nightly builds may cause compatibility issues or unexpected behavior, as they are still in development and may not be fully tested. Always ensure that you are using a stable version of Blender before installing the Meshy Blender Plugin plugin.
+Meshy Blender Plugin is compatible with Blender version **2.80** and later. For the best experience we strongly recommend using stable branches of Blender. Using experimental or nightly builds may cause compatibility issues or unexpected behavior, as they are still in development and may not be fully tested. Always ensure that you are using a stable version of Blender before installing the Meshy Blender Plugin plugin.
 
 
 ## Installation
@@ -20,27 +20,27 @@ To install the plugin, follow these steps:
 
 
 1. Download the latest release of the plugin from the GitHub repository.
-2. Open Blender and go to the **Edit **menu.
-3. Select **Preferences **from the dropdown menu.
-4. In the Preferences window, click on the **Add-ons **tab.
-5. Click on the **Install **button at the top right of the window.
+2. Open Blender and go to the **Edit** menu.
+3. Select **Preferences** from the dropdown menu.
+4. In the Preferences window, click on the **Add-ons** tab.
+5. Click on the **Install** button at the top right of the window.
 6. Navigate to the location where you saved the downloaded plugin, select it and click on the **Install Add-on** button.
 7. Enable the plugin by clicking on the checkbox next to its name (in case it is not checked by default).
 
 
 ## Upgrading
 
-If you already have Meshy Blender Plugin installed you need to remove the old version first before installation of the new one. You can do this by going to **Edit **> **Preferences **> **Add-ons**, finding the Meshy Blender Plugin plugin and clicking the **Remove** button. \
-It is very important to **restart Blender **before installation of a newer version of the plugin.
+If you already have Meshy Blender Plugin installed you need to remove the old version first before installation of the new one. You can do this by going to **Edit** > **Preferences** > **Add-ons**, finding the Meshy Blender Plugin plugin and clicking the **Remove** button. 
+It is very important to **restart Blender** after removal, but before installation of a newer version of the plugin.
 
 
 ## Usage
 
 Meshy Blender Plugin utilizes the concept of Blender **collections** to organize 3D models in the scene hierarchy. Collections help in keeping the model hierarchy organized and facilitate better management of complex models. Models must be placed in collection to be able to be exported. \
-More about Blender collections can be found at: \
+More about Blender collections can be found at:
 [https://docs.blender.org/manual/en/latest/scene_layout/collections/collections.html](https://docs.blender.org/manual/en/latest/scene_layout/collections/collections.html)
 
- \
+ 
 To export models stored in collection:
 
 
