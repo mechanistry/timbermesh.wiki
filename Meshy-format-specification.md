@@ -1,19 +1,16 @@
 # Meshy format specification
 
-
 ## Intro
 
 Meshy is an open-source 3D file format that allows to store geometry (mesh) information usable in various 3D software. It was created with the primary goal of simplifying animation pipeline and improving performance in the Unity game engine. It allows to take advantage of VAT (Vertex Animation Texture) animations that can replace existing animation implementations, increasing rendering performance and simplifying model creation process. Due to its open nature (based on Google Protocol Buffers) and serialization structure, Meshy allows for an easy integration not only with Unity, but also other 3D engines, design software and various tools. 
 
 Its lightweight design, simplified creation pipeline and highly performant animations make it an ideal solution for game developers seeking to optimize their workflow and improve the performance of their games. In this documentation we will explore the technical details of Meshy, including its format specification and animation capabilities.
 
-
 ## Technical overview
 
 Meshy files internally use the standardized Google Protocol Buffers mechanism to serialize data. This allows for easy implementation (e.g., as an export plugin or parser) regardless of programming language or operating system, due to its language and platform neutrality. Protocol Buffers also ensure a low memory footprint, fast deserialization time, large flexibility, and an easy-to-read format description.
 
-Meshy files are compressed by a **gzip **(zlib) compatible algorithm using standard compression parameters and a default compression ratio. It is possible to use a different compression ratio, but doing so would deviate from the standard implementation and could cause compatibility issues. GZip compression is widely used and has many implementations for most modern programming languages and frameworks (usually as part of standard library packages, such as zlib in Python or DeflateStream in .NET).
-
+Meshy files are compressed by a **gzip** (zlib) compatible algorithm using standard compression parameters and a default compression ratio. It is possible to use a different compression ratio, but doing so would deviate from the standard implementation and could cause compatibility issues. GZip compression is widely used and has many implementations for most modern programming languages and frameworks (usually as part of standard library packages, such as zlib in Python or DeflateStream in .NET).
 
 ## Model overview
 
@@ -29,11 +26,9 @@ Each node may contain:
 
 - Animations (optional) - each node can be independently animated. Animation can either change node position/rotation/scale in space or modify node geometry (by changing various vertex properties). For more information about animations see **Animations** below.
 
-
 ## Animations
 
 Meshy supports two types of animations: Vertex Animation and Node Animation. Both of them are "snapshot animations", meaning that they do not use keyframe interpolation to calculate object shape during animation - instead for every animation frame they store a snapshot of all data required to animate a node (or its mesh) at given frame time. Those snapshots may be then interpolated for smooth movement.
-
 
 #### Vertex Animation
 
@@ -41,17 +36,13 @@ The **Vertex Animation** system animates node geometry by changing properties of
 
 The downside of Vertex Animation is the large amount of data that needs to be stored. For each frame, each vertex has its own copy of properties. In case of VAT implementation this may result in large VRAM usage. Because of that VAT animations are good for animating small, mildly detailed meshes with reasonably simple animations.
 
-
 #### Node Animation
 
 The **Node Animation** system animates nodes by directly affecting their spatial data (either relative to parent or model). Every animation frame stores only the node position, rotation, and scale. During playback, these can be used to interpolate the node position. This animation system takes up much less VRAM space in comparison to vertex animation, but is much simpler and more limited in scope. However, in certain cases it can significantly simplify entire animation system while still meeting all movement requirements, such as when animating mechanical parts.
 
-
 #### Comparison
 
 Vertex Animation
-
-
 
 * Pros:
 
@@ -71,8 +62,6 @@ Vertex Animation
 
 Node Animation
 
-
-
 * Pros:
 
     **+** Very simple implementation
@@ -87,7 +76,6 @@ Node Animation
 
     **-** Allows only for a limited range of movements
 
-
 ## Protocol buffer format
 
 This section contains a detailed description of each protocol buffer message used by Meshy file format. Raw definition compatible with Google proto3 format can be found here: [PROTO Model](https://github.com/mechanistry/meshy/blob/main/proto/model.proto).
@@ -95,8 +83,6 @@ This section contains a detailed description of each protocol buffer message use
 More information about Google Protocol Buffers are available in official documentation and can be found at: [https://protobuf.dev/programming-guides/proto3/](https://protobuf.dev/programming-guides/proto3/).
 
 All string literals within a file are case sensitive and should be encoded in UTF-8 standard. 
-
-
 
 
 * **Model**
@@ -149,8 +135,6 @@ All string literals within a file are case sensitive and should be encoded in UT
 As stated before, users implementing Meshy format can select any name for vertex property. However  several names are already predefined and form a standard mesh description (they should be used to represent a typical mesh). Users may still enforce using a different name (or different value format), but this will be considered a deviation from standard implementation (which might cause compatibility issues).
 
 Here’s a complete list of predefined properties:
-
-
 
 * Position of vertex in node space
     * Name: **position**
