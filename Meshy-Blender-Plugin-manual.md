@@ -30,13 +30,13 @@ To install the plugin, follow these steps:
 
 ## Upgrading
 
-If you already have Meshy Blender Plugin installed you need to remove the old version first before installation of the new one. You can do this by going to **Edit** > **Preferences** > **Add-ons**, finding the Meshy Blender Plugin plugin and clicking the **Remove** button. 
+If you already have Meshy Blender Plugin installed you need to remove the old version first before installation of the new one. You can do this by going to **Edit** > **Preferences** > **Add-ons**, finding the Meshy Blender Plugin plugin and clicking the **Remove** button. \
 It is very important to **restart Blender** after removal, but before installation of a newer version of the plugin.
 
 
 ## Usage
 
-Meshy Blender Plugin utilizes the concept of Blender **collections** to organize 3D models in the scene hierarchy. Collections help in keeping the model hierarchy organized and facilitate better management of complex models. Models must be placed in collection to be able to be exported. 
+Meshy Blender Plugin utilizes the concept of Blender **collections** to organize 3D models in the scene hierarchy. Collections help in keeping the model hierarchy organized and facilitate better management of complex models. Models must be placed in collection to be able to be exported. \
 More about Blender collections can be found at:
 [https://docs.blender.org/manual/en/latest/scene_layout/collections/collections.html](https://docs.blender.org/manual/en/latest/scene_layout/collections/collections.html)
 
@@ -65,11 +65,8 @@ Meshy Blender Plugin also allows exporting multiple collections at the same time
 ## Export settings:
 
 There are several export options that user can change before export process:
-
-
-
 * Merge meshes - when this option is checked the export process will try to merge all meshes into a single one (see **Mesh merging **below).
-* Single animation - this option will export single animation based on global scene frame range settings (for more details see **Animations **below).
+* Single animation - this option will export single animation based on global scene frame range settings (for more details see **Animations** below).
 * Use vertex animations - when this option is checked the exporter will export animations using Vertex Animation Texture (VAT) system if possible (for more details see **Animations **below).
 
 
