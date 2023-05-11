@@ -1,4 +1,4 @@
-# Meshy format specification
+# Meshy overview
 
 ## Intro
 
