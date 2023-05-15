@@ -54,9 +54,9 @@ Vertex Animation
 
 * Cons:
 
-**-** Large memory footprint
+    **-** Large memory footprint
 
-**-** Difficult to make smooth animation blending
+    **-** Difficult to make smooth animation blending
 
 Node Animation
 
@@ -70,7 +70,7 @@ Node Animation
 
 * Cons:
 
-**-** Allows only for a limited range of movements
+    **-** Allows only for a limited range of movements
 
 ## Protocol buffer format
 
