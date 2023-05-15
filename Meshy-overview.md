@@ -2,7 +2,7 @@
 
 ## Intro
 
-Meshy is an open-source 3D file format that allows to store geometry (mesh) information usable in various 3D software. It was created with the primary goal of simplifying animation pipeline and improving performance in the Unity game engine. It allows to take advantage of VAT (Vertex Animation Texture) animations that can replace existing animation implementations, increasing rendering performance and simplifying model creation process. Due to its open nature (based on Google Protocol Buffers) and serialization structure, Meshy allows for an easy integration not only with Unity, but also other 3D engines, design software and various tools. 
+Meshy is an open-source 3D file format that allows for storage of geometry (mesh) information usable in various 3D software. It was created with the primary goal of simplifying animation pipeline and improving performance in the Unity game engine. It allows to take advantage of VAT (Vertex Animation Texture) animations that can replace existing animation implementations, increasing rendering performance and simplifying model creation process. Due to its open nature (based on Google Protocol Buffers) and serialization structure, Meshy allows for an easy integration not only with Unity, but also other 3D engines, design software and various tools. 
 
 Its lightweight design, simplified creation pipeline and highly performant animations make it an ideal solution for game developers seeking to optimize their workflow and improve the performance of their games. In this documentation we will explore the technical details of Meshy, including its format specification and animation capabilities.
 
@@ -48,17 +48,15 @@ Vertex Animation
 
     **+** Allows for less draw calls and simplifies rendering
 
-
     **+** Supports most of animation techniques
-
 
     **+** Can replace skeleton animation
 
 * Cons:
 
-    **-** Large memory footprint
+**-** Large memory footprint
 
-    **-** Difficult to make smooth animation blending
+**-** Difficult to make smooth animation blending
 
 Node Animation
 
@@ -66,24 +64,21 @@ Node Animation
 
     **+** Very simple implementation
 
-
     **+** Small memory requirements
-
 
     **+** Provides good performance
 
 * Cons:
 
-    **-** Allows only for a limited range of movements
+**-** Allows only for a limited range of movements
 
 ## Protocol buffer format
 
-This section contains a detailed description of each protocol buffer message used by Meshy file format. Raw definition compatible with Google proto3 format can be found here: [PROTO Model](https://github.com/mechanistry/meshy/blob/main/proto/model.proto).
+This section contains a detailed description of each protocol buffer message used by Meshy file format. Raw definition compatible with Google proto3 format can be found here: [https://github.com/mechanistry/meshy/blob/main/proto/model.proto](https://github.com/mechanistry/meshy/blob/main/proto/model.proto).
 
 More information about Google Protocol Buffers are available in official documentation and can be found at: [https://protobuf.dev/programming-guides/proto3/](https://protobuf.dev/programming-guides/proto3/).
 
-All string literals within a file are case sensitive and should be encoded in UTF-8 standard. 
-
+All string literals within a file are case sensitive and should be encoded in UTF-8 standard. \
 
 * **Model**
     * version - Model version number.
@@ -129,10 +124,9 @@ All string literals within a file are case sensitive and should be encoded in UT
     * scalarTypeDimension - Number of value components in a single vertex property (size of property value vector).
     * data - Array of raw binary data containing property values stored in order from first to last vertex.
 
-
 ## Predefined vertex properties
 
-As stated before, users implementing Meshy format can select any name for vertex property. However  several names are already predefined and form a standard mesh description (they should be used to represent a typical mesh). Users may still enforce using a different name (or different value format), but this will be considered a deviation from standard implementation (which might cause compatibility issues).
+As stated before, users implementing Meshy format can select any name for vertex property. However several names are already predefined and form a standard mesh description (they should be used to represent a typical mesh). Users may still enforce using a different name (or different value format), but this will be considered a deviation from standard implementation (which might cause compatibility issues).
 
 Here’s a complete list of predefined properties:
 
