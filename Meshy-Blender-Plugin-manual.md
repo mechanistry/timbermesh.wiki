@@ -25,14 +25,15 @@ To install the plugin, follow these steps:
 ## Upgrading
 
 If you already have Meshy Blender Plugin installed you need to remove the old version first before installation of the new one. You can do this by going to **Edit** > **Preferences** > **Add-ons**, finding the Meshy Blender Plugin plugin and clicking the **Remove** button. \
-It is very important to **restart Blender** after removal, but before installation of a newer version of the plugin.
+It is very important to **restart Blender** before installation of a newer version of the plugin.
 
 ## Usage
 
 Meshy Blender Plugin utilizes the concept of Blender **collections** to organize 3D models in the scene hierarchy. Collections help in keeping the model hierarchy organized and facilitate better management of complex models. Models must be placed in collection to be able to be exported. \
-More about Blender collections can be found at:
+More about Blender collections can be found at: \
 [https://docs.blender.org/manual/en/latest/scene_layout/collections/collections.html](https://docs.blender.org/manual/en/latest/scene_layout/collections/collections.html)
 
+ \
 To export models stored in collection:
 
 1. Open a Blender file that contains the model you want to export.
@@ -52,6 +53,7 @@ Meshy Blender Plugin also allows exporting multiple collections at the same time
 ## Export settings:
 
 There are several export options that user can change before export process:
+
 * Merge meshes - when this option is checked the export process will try to merge all meshes into a single one (see **Mesh merging** below).
 * Single animation - this option will export single animation based on global scene frame range settings (for more details see **Animations** below).
 * Use vertex animations - when this option is checked the exporter will export animations using Vertex Animation Texture (VAT) system if possible (for more details see **Animations** below).
@@ -80,9 +82,7 @@ Pros:
 
 Cons:
 
-* It is harder to implement than Node animation.
 * VAT implementation usually takes up much more graphics card memory (VRAM) and should be used with care, especially for models with complex geometry and detailed animations.
-
 
 #### Node Animation
 
@@ -91,8 +91,6 @@ Node Animation can be used on both **EMPTY** and **MESH** type objects.
 Pros:
 
 * It’s very lightweight - takes much less memory space than VAT animations.
-* It is easy to implement.
-* Allows for blending between 
 
 Cons:
 
@@ -101,8 +99,8 @@ Cons:
 
 ## Support
 
-If you encounter any issues with the Meshy Blender Plugin please report them on the GitHub Issues page.
+If you encounter any issues with the Meshy Blender Plugin please report them on the GitHub Discussions page ([https://github.com/mechanistry/meshy/discussions](https://github.com/mechanistry/meshy/discussions)).
 
 ## License
 
-Meshy Blender Plugin is licensed under the XXX License.
+Meshy Blender Plugin is licensed under the **MIT** License.
