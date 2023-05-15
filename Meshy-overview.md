@@ -78,7 +78,7 @@ This section contains a detailed description of each protocol buffer message use
 
 More information about Google Protocol Buffers are available in official documentation and can be found at: [https://protobuf.dev/programming-guides/proto3/](https://protobuf.dev/programming-guides/proto3/).
 
-All string literals within a file are case sensitive and should be encoded in UTF-8 standard. \
+All string literals within a file are case sensitive and should be encoded in UTF-8 standard. 
 
 * **Model**
     * version - Model version number.
