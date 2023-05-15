@@ -32,7 +32,7 @@ It is very important to **restart Blender** before installation of a newer versi
 Meshy Blender Plugin utilizes the concept of Blender **collections** to organize 3D models in the scene hierarchy. Collections help in keeping the model hierarchy organized and facilitate better management of complex models. Models must be placed in collection to be able to be exported. \
 More about Blender collections can be found at: \
 [https://docs.blender.org/manual/en/latest/scene_layout/collections/collections.html](https://docs.blender.org/manual/en/latest/scene_layout/collections/collections.html)
- \
+
 To export models stored in collection:
 
 1. Open a Blender file that contains the model you want to export.
