@@ -4,13 +4,13 @@
 
 Meshy is an open-source 3D file format that allows for storage of geometry (mesh) information usable in various 3D software. It was created with the primary goal of simplifying animation pipeline and improving performance in the Unity game engine. It allows to take advantage of VAT (Vertex Animation Texture) animations that can replace existing animation implementations, increasing rendering performance and simplifying model creation process. Due to its open nature (based on Google Protocol Buffers) and serialization structure, Meshy allows for an easy integration not only with Unity, but also other 3D engines, design software and various tools. 
 
-Its lightweight design, simplified creation pipeline and highly performant animations make it an ideal solution for game developers seeking to optimize their workflow and improve the performance of their games. In this documentation we will explore the technical details of Meshy, including its format specification and animation capabilities.
+Its lightweight design, simplified creation pipeline and highly performant animations make it an ideal solution for game developers seeking to optimize their workflow and improve the performance of their games. This documentation provides the technical details of Meshy, including its format specification and animation capabilities.
 
 ## Technical overview
 
 Meshy files internally use the standardized Google Protocol Buffers mechanism to serialize data. This allows for easy implementation (e.g., as an export plugin or parser) regardless of programming language or operating system, due to its language and platform neutrality. Protocol Buffers also ensure a low memory footprint, fast deserialization time, large flexibility, and an easy-to-read format description.
 
-Meshy files are compressed by a **gzip** (zlib) compatible algorithm using standard compression parameters and a default compression ratio. It is possible to use a different compression ratio, but doing so would deviate from the standard implementation and could cause compatibility issues. GZip compression is widely used and has many implementations for most modern programming languages and frameworks (usually as part of standard library packages, such as zlib in Python or DeflateStream in .NET).
+Meshy files are compressed by a **GZip** (zlib) compatible algorithm using standard compression parameters and a default compression ratio. It is possible to use a different compression ratio, but doing so would deviate from the standard implementation and could cause compatibility issues. GZip compression is widely used and has many implementations for most modern programming languages and frameworks (usually as part of standard library packages, such as zlib in Python or DeflateStream in .NET).
 
 ## Model overview
 
@@ -28,11 +28,11 @@ Each node may contain:
 
 ## Animations
 
-Meshy supports two types of animations: Vertex Animation and Node Animation. Both of them are "snapshot animations", meaning that they do not use keyframe interpolation to calculate object shape during animation - instead for every animation frame they store a snapshot of all data required to animate a node (or its mesh) at given frame time. Those snapshots may be then interpolated for smooth movement.
+Meshy supports two types of animation: Vertex Animation and Node Animation. Both of them are "snapshot animations", meaning that they do not use keyframe interpolation to calculate object shape during animation - instead for every animation frame they store a snapshot of all data required to animate a node (or its mesh) at given frame time. Those snapshots may be then interpolated for smooth movement.
 
 #### Vertex Animation
 
-The **Vertex Animation** system animates node geometry by changing properties of mesh vertices. For every animation frame default implementation should store vertex offsets (relative to the mesh rest pose) along with their rotation, derived from normal and tangent vectors, but it can also change other vertex properties (e.g. colors). This also enables various mesh modification techniques such as UV animation, shape morphing or blending. It was created with VAT implementation in mind, where such animation data may be easily stored in texture and be used to animate geometry in shader. Because of that, it also allows to merge multiple meshes into a single one and animate it as a whole - reducing draw calls required to render a mesh and significantly boosting performance. It can also be used to replace complicated skeleton animations (which are usually CPU and GPU expensive), at the cost of blending between animation states - as it directly modifies vertex position without knowledge about bone constraints..
+The **Vertex Animation** system animates node geometry by changing properties of mesh vertices. For every animation frame default implementation should store vertex offsets (relative to the mesh rest pose) along with their rotation, derived from normal and tangent vectors, but it can also change other vertex properties (e.g. colors). This also enables various mesh modification techniques such as UV animation, shape morphing or blending. It was created with VAT implementation in mind, where such animation data may be easily stored in texture and be used to animate geometry in shader. Because of that, it also allows to merge multiple meshes into a single one and animate it as a whole - reducing draw calls required to render a mesh and significantly boosting performance. It can also be used to replace complicated skeleton animations (which are usually CPU and GPU expensive), at the cost of blending between animation states - as it directly modifies vertex position without knowledge about bone constraints.
 
 The downside of Vertex Animation is the large amount of data that needs to be stored. For each frame, each vertex has its own copy of properties. In case of VAT implementation this may result in large VRAM usage. Because of that VAT animations are good for animating small, mildly detailed meshes with reasonably simple animations.
 
@@ -86,7 +86,7 @@ All string literals within a file are case sensitive and should be encoded in UT
     * nodes - Flat list of all nodes stored in a model. Order of nodes is important as each node refers to its parent by index in this list.
 * **Node**
     * parent - Index of parent node in list of all model nodes (must be -1 for root nodes).
-    * name - Name of nod, does not need to be unique.
+    * name - Name of node, does not need to be unique.
     * position - Node position relative to its parent node (or in global model space if node is root).
     * rotation - Node rotation relative to its parent node (or in global model space if node is root).
     * scale - Node scale relative to its parent node (or in global model space if node is root).
@@ -154,9 +154,9 @@ Here’s a complete list of predefined properties:
 * Vertex fourth texture coordinates
     * Name: **uv3**
     * Scalar format: Vector of 2 SCALAR_TYPE_FLOAT values.
-* Vertex offset relative to that at mesh rest pose
+* Vertex offset relative to mesh rest pose
     * Name: **offset**
     * Scalar format: Vector of 3 SCALAR_TYPE_FLOAT values.
-* Vertex rotation relative to that at mesh rest pose
+* Vertex rotation relative to mesh rest pose
     * Name: **rotation**
     * Scalar format: Vector (quaternion) of 4 SCALAR_TYPE_FLOAT values.
