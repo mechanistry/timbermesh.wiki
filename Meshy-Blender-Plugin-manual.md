@@ -75,28 +75,21 @@ Detailed description and working principles of both animation types (Vertex anim
 
 Vertex Animation can only be used on **MESH** type objects (with actual geometry). 
 
-Pros:
-
-* Vertex animation can often replace skeleton animations (if pose blending is not important), thus reducing CPU and GPU resources needed for complex bone calculations.
-* Because no individual object is animated (but mesh as a whole), it allows to merge multiple meshes into a single one (e.g. to reduce draw calls). This can significantly reduce rendering time in most game engines and simplify working pipeline.
-* It is open for various mesh deformation techniques such as morphing or UV animation (as it directly changes vertex properties).
-
-Cons:
-
-* VAT implementation usually takes up much more graphics card memory (VRAM) and should be used with care, especially for models with complex geometry and detailed animations.
+| Pros 👍🏼                                             | Cons 👎🏼                                     |
+|-----------------------------------------------------|---------------------------------------------|
+| Vertex animation can often replace skeleton animations (if pose blending is not important), thus reducing CPU and GPU resources needed for complex bone calculations.                        | VAT implementation usually takes up much more graphics card memory (VRAM) and should be used with care, especially for models with complex geometry and detailed animations.|
+| Because no individual object is animated (but mesh as a whole), it allows to merge multiple meshes into a single one (e.g. to reduce draw calls). This can significantly reduce rendering time in most game engines and simplify working pipeline.                           |                                             |
+| It is open for various mesh deformation techniques such as morphing or UV animation (as it directly changes vertex properties).                           |                                             |
 
 #### Node Animation
 
 Node Animation can be used on both **EMPTY** and **MESH** type objects. 
 
-Pros:
-
-* It’s very lightweight - takes much less memory space than VAT animations.
-
-Cons:
-
-* This animation system can animate only simple transformations - translation, rotation and scale.
-* When using Node animation on a mesh object, it cannot be merged with other parts of the model (see **Mesh Merging** above).
+| Pros 👍🏼                                             | Cons 👎🏼                                     |
+|-----------------------------------------------------|---------------------------------------------|
+| It’s very lightweight - takes much less memory space than VAT animations | This animation system can animate only simple transformations - translation, rotation and scale.                      |
+|                | When using Node animation on a mesh object, it cannot be merged with other parts of the model (see Mesh Merging above). |
+|                       |                                             |
 
 ## Support
 
