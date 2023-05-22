@@ -1,5 +1,3 @@
-# Meshy Blender Plugin manual
-
 ## Intro
 
 Meshy Blender Plugin is a plugin for Blender that allows exporting Blender models to Meshy file format. This documentation will guide you through the installation process and usage of the plugin, as well as provide tips and best practices for exporting your models.
