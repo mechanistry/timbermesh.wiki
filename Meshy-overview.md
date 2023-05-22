@@ -130,33 +130,16 @@ As stated before, users implementing Meshy format can select any name for vertex
 
 Here’s a complete list of predefined properties:
 
-* Position of vertex in node space
-    * Name: **position**
-    * Scalar format: Vector of 3 SCALAR_TYPE_FLOAT values.
-* Vertex normal vector in node space
-    * Name: **normal**
-    * Scalar format: Vector of 3 SCALAR_TYPE_FLOAT values.
-* Vertex tangent vector in node space
-    * Name: **tangent**
-    * Scalar format: Vector of 4 SCALAR_TYPE_FLOAT values.
-* Vertex color
-    * Name: **color**
-    * Scalar format: Vector of 4 SCALAR_TYPE_FLOAT values.
-* Vertex first texture coordinates
-    * Name: **uv0**
-    * Scalar format: Vector of 2 SCALAR_TYPE_FLOAT values.
-* Vertex second texture coordinates
-    * Name: **uv1**
-    * Scalar format: Vector of 2 SCALAR_TYPE_FLOAT values.
-* Vertex third texture coordinates
-    * Name: **uv2**
-    * Scalar format: Vector of 2 SCALAR_TYPE_FLOAT values.
-* Vertex fourth texture coordinates
-    * Name: **uv3**
-    * Scalar format: Vector of 2 SCALAR_TYPE_FLOAT values.
-* Vertex offset relative to mesh rest pose
-    * Name: **offset**
-    * Scalar format: Vector of 3 SCALAR_TYPE_FLOAT values.
-* Vertex rotation relative to mesh rest pose
-    * Name: **rotation**
-    * Scalar format: Vector (quaternion) of 4 SCALAR_TYPE_FLOAT values.
+| Name     | Scalar format                                     | Description                                |
+|----------|---------------------------------------------------|--------------------------------------------|
+| position | Vector of 3 SCALAR_TYPE_FLOAT values              | Position of vertex in node space           |
+| normal   | Vector of 3 SCALAR_TYPE_FLOAT values              | Vertex normal vector in node space         |
+| tangent  | Vector of 4 SCALAR_TYPE_FLOAT values              | Vertex tangent vector in node space        |
+| color    | Vector of 4 SCALAR_TYPE_FLOAT values              | Vertex color                               |
+| uv0      | Vector of 2 SCALAR_TYPE_FLOAT values              | Vertex first texture coordinates           |
+| uv1      | Vector of 2 SCALAR_TYPE_FLOAT values              | Vertex second texture coordinates          |
+| uv2      | Vector of 2 SCALAR_TYPE_FLOAT values              | Vertex third texture coordinates           |
+| uv3      | Vector of 2 SCALAR_TYPE_FLOAT values              | Vertex fourth texture coordinates          |
+| offset   | Vector of 3 SCALAR_TYPE_FLOAT values              | Vertex offset relative to mesh rest pose   |
+| rotation | Vector (quaternion) of 4 SCALAR_TYPE_FLOAT values | Vertex rotation relative to mesh rest pose |
+
