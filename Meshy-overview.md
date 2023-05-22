@@ -44,33 +44,19 @@ The **Node Animation** system animates nodes by directly affecting their spatial
 
 Vertex Animation
 
-* Pros:
-
-    **+** Allows for less draw calls and simplifies rendering
-
-    **+** Supports most of animation techniques
-
-    **+** Can replace skeleton animation
-
-* Cons:
-
-    **-** Large memory footprint
-
-    **-** Difficult to make smooth animation blending
+| Pros 👍🏼                                             | Cons 👎🏼                                     |
+|-----------------------------------------------------|---------------------------------------------|
+| Allows for less draw calls and simplifies rendering | Large memory footprint                      |
+| Supports most of animation techniques               | Difficult to make smooth animation blending |
+| Can replace skeleton animation                      |                                             |
 
 Node Animation
 
-* Pros:
-
-    **+** Very simple implementation
-
-    **+** Small memory requirements
-
-    **+** Provides good performance
-
-* Cons:
-
-    **-** Allows only for a limited range of movements
+| Pros 👍🏼                                             | Cons 👎🏼                                     |
+|-----------------------------------------------------|---------------------------------------------|
+| Very simple implementation                          | Allows only for a limited range of movements|
+| Small memory requirements                           |                                             |
+| Provides good performance                           |                                             |
 
 ## Protocol buffer format
 
