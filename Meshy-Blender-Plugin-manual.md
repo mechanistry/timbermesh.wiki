@@ -27,6 +27,8 @@ It is very important to **restart Blender** before installation of a newer versi
 
 ## Usage
 
+#### Exporting a single collection
+
 Meshy Blender Plugin utilizes the concept of Blender **collections** to organize 3D models in the scene hierarchy. Collections help to keep the model hierarchy organized and facilitate better management of complex models. Models must be placed in collection to be able to be exported. \
 More about Blender collections can be found at: \
 [https://docs.blender.org/manual/en/latest/scene_layout/collections/collections.html](https://docs.blender.org/manual/en/latest/scene_layout/collections/collections.html)
@@ -40,6 +42,8 @@ To export models stored in collection:
 5. Optionally change export settings in the right section of the window (see [Export settings](https://github.com/mechanistry/meshy/wiki/Meshy-Blender-Plugin-manual#export-settings) below).
 6. Click the **Export Collection** button to begin the export process.
 
+#### Batch export
+
 Meshy Blender Plugin also allows exporting multiple collections at the same time - this is called a “batch export”. Contents of each collection will be exported as a separate file and its name will be automatically inherited from the collection name. The export process for multiple collections is similar to exporting a single one:
 
 1. Select collections you want to export while holding down the **Ctrl** key. 
@@ -51,13 +55,13 @@ Meshy Blender Plugin also allows exporting multiple collections at the same time
 
 There are several export options that user can change before export process:
 
-* Merge meshes - when this option is checked the export process will try to merge all meshes into a single one (see **Mesh merging** below).
-* Single animation - this option will export single animation based on global scene frame range settings (for more details see **Animations** below).
-* Use vertex animations - when this option is checked the exporter will export animations using Vertex Animation Texture (VAT) system if possible (for more details see **Animations** below).
+* Merge meshes - when this option is checked the export process will try to merge all meshes into a single one (see [Mesh merging](https://github.com/mechanistry/meshy/wiki/Meshy-Blender-Plugin-manual#mesh-merging) below).
+* Single animation - this option will export single animation based on global scene frame range settings (for more details see [Animations](https://github.com/mechanistry/meshy/wiki/Meshy-Blender-Plugin-manual#animations) below).
+* Use vertex animations - when this option is checked the exporter will export animations using Vertex Animation Texture (VAT) system if possible (for more details see [Animations](https://github.com/mechanistry/meshy/wiki/Meshy-Blender-Plugin-manual#animations) below).
 
 ## Mesh merging
 
-By default Meshy Blender Plugin merges all model meshes into a single large mesh. All vertex attributes and material information are preserved during the merge process - resulting mesh is visually identical to its source. Merging process starts with the root objects and then traverses the hierarchy, merging children into their parent nodes recursively. User can skip merging individual objects by prepending their name with **#** (hash) sign. Such objects will be treated as **special** and the merging process will preserve them (and their meshes) in the resulting model hierarchy. It may be useful in situations where these objects must be accessed programmatically (e.g. from a game engine) or if someone wants to keep them separated for any other reason.
+By default Meshy Blender Plugin merges all model meshes into a single large mesh. All vertex attributes and material information are preserved during the merge process - resulting mesh is visually identical to its source. Merging process starts with the root objects and then traverses the hierarchy, merging children into their parent nodes recursively. User can skip merging individual objects by prepending their name with **#** (hash) sign. Such objects will be treated as **special** and the merging process will preserve them (and their meshes) in the resulting model hierarchy. It may be useful in situations where these objects must be accessed programmatically (e.g. from a game engine) or if someone wants to keep them separated for any other reason. It must also be noted that mesh animated by [Node animation](https://github.com/mechanistry/meshy/wiki/Meshy-Blender-Plugin-manual#node-animation) cannot be merged and its node should stay separated.
 
 Mesh merging can be completely disabled during export by switching off **Merge meshes** in settings.
 
