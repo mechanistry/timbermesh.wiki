@@ -14,7 +14,7 @@ Meshy files are compressed by a **GZip** (zlib) compatible algorithm using stand
 
 ## Model overview
 
-Meshy model is composed of nodes, where each node is equivalent to a single logical object or geometry in typical 3D editor software like Blender or Maya. Nodes are arranged in hierarchy, creating parent-child relationships (note that circular references are not allowed). Topmost nodes (without parents) are called root nodes. Nodes are placed in a cartesian coordinate system relative either to model space (if node is root) or to their parents. Meshy model space assumes a left-handed, Y-up coordinate system.
+Meshy model is composed of nodes, where each node is equivalent to a single logical object or geometry in typical 3D editor software like Blender or Maya. Nodes are arranged in hierarchy, creating parent-child relationships (note that circular references are not allowed). Topmost nodes (without parents) are called root nodes. Nodes are placed in a cartesian coordinate system relative either to model space (if node is a root) or to their parents. Meshy model space assumes a left-handed, Y-up coordinate system.
 
 Each node may contain:
 
@@ -24,11 +24,11 @@ Each node may contain:
 
 - Geometry (optional) - given as a list of meshes. All meshes are composed of vertices, triangles and (optional) material. Mesh vertices are defined as a collection of properties (e.g. position, color or normal vector) - where every mesh vertex has the same set of properties.
 
-- Animations (optional) - each node can be independently animated. Animation can either change node position/rotation/scale in space or modify node geometry (by changing various vertex properties). For more information about animations see **Animations** below.
+- Animations (optional) - each node can be independently animated. Animation can either change node position/rotation/scale in space or modify node geometry (by changing various vertex properties). For more information about animations see [Animations](https://github.com/mechanistry/meshy/wiki/Meshy-overview#animations) below.
 
 ## Animations
 
-Meshy supports two types of animation: Vertex Animation and Node Animation. Both of them are "snapshot animations", meaning that they do not use keyframe interpolation to calculate object shape during animation - instead for every animation frame they store a snapshot of all data required to animate a node (or its mesh) at given frame time. Those snapshots may be then interpolated for smooth movement.
+Meshy supports two types of animation: [Vertex Animation](https://github.com/mechanistry/meshy/wiki/Meshy-overview#vertex-animation) and [Node Animation](https://github.com/mechanistry/meshy/wiki/Meshy-overview#node-animation). Both of them are "snapshot animations", meaning that they do not use keyframe interpolation to calculate object shape during animation - instead for every animation frame they store a snapshot of all data required to animate a node (or its mesh) at given frame time. Those snapshots may be then interpolated for smooth movement.
 
 #### Vertex Animation
 
@@ -87,9 +87,9 @@ All string literals within a file are case sensitive and should be encoded in UT
 * **Node**
     * parent - Index of parent node in list of all model nodes (must be -1 for root nodes).
     * name - Name of node, does not need to be unique.
-    * position - Node position relative to its parent node (or in global model space if node is root).
-    * rotation - Node rotation relative to its parent node (or in global model space if node is root).
-    * scale - Node scale relative to its parent node (or in global model space if node is root).
+    * position - Node position relative to its parent node (or in global model space if node is a root).
+    * rotation - Node rotation relative to its parent node (or in global model space if node is a root).
+    * scale - Node scale relative to its parent node (or in global model space if node is a root).
     * vertexCount - Number of vertices creating this node geometry. If a node doesn’t have any mesh this value should always be zero.
     * vertexProperties - List of properties assigned to this node mesh (if mesh exists). Number of property values in each set should always be equal to the vertexCount value.
     * meshes - List of all meshes created by node vertices.
@@ -110,11 +110,11 @@ All string literals within a file are case sensitive and should be encoded in UT
     * framerate - Animation frame rate (given as an amount of frames shown per second of playback).
     * frames - List of animation frames (must be organized in order from first to last frame).
 * **NodeAnimationFrame**
-    * position - Node position relative to its parent node (or in global model space if node is root) during this animation frame.
-    * rotation - Node rotation relative to its parent node (or in global model space if node is root) during this animation frame.
-    * scale - Node scale relative to its parent node (or in global model space if node is root) during this animation frame.
+    * position - Node position relative to its parent node (or in global model space if node is a root) during this animation frame.
+    * rotation - Node rotation relative to its parent node (or in global model space if node is a root) during this animation frame.
+    * scale - Node scale relative to its parent node (or in global model space if node is a root) during this animation frame.
 * **VertexProperty**
-    * name - Property name that reflects what type of vertex attribute this property refers to. There are several standard names reserved for default mesh representation (see **Predefined vertex properties** below), but users can also use their own (e.g. when adding custom properties).
+    * name - Property name that reflects what type of vertex attribute this property refers to. There are several standard names reserved for default mesh representation (see [Predefined vertex properties](https://github.com/mechanistry/meshy/wiki/Meshy-overview#predefined-vertex-properties) below), but users can also use their own (e.g. when adding custom properties).
     * scalarType - Scalar type of single value component. By default it is SCALAR_TYPE_UNSPECIFIED and must be set to one of values:
         * SCALAR_TYPE_UNSIGNED_BYTE (8 bit unsigned byte value)
         * SCALAR_TYPE_UNSIGNED_INT (32 bit unsigned integer value)
