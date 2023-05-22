@@ -8,7 +8,7 @@ Detailed information about Meshy file format can be found here: [https://github.
 
 ## Requirements
 
-Meshy Blender Plugin is compatible with Blender version **2.80** and later. For the best experience we strongly recommend using stable branches of Blender. Using experimental or nightly builds may cause compatibility issues or unexpected behavior, as they are still in development and may not be fully tested. Always ensure that you are using a stable version of Blender before installing the Meshy Blender Plugin plugin.
+Meshy Blender Plugin is compatible with Blender version **2.80** and later. For the best experience we strongly recommend using stable branches of Blender. Using experimental or nightly builds may cause compatibility issues or unexpected behavior, as they are still in development and may not be fully tested. Always ensure that you are using a stable version of Blender before installing the Meshy Blender Plugin.
 
 ## Installation
 
@@ -29,7 +29,7 @@ It is very important to **restart Blender** before installation of a newer versi
 
 ## Usage
 
-Meshy Blender Plugin utilizes the concept of Blender **collections** to organize 3D models in the scene hierarchy. Collections help in keeping the model hierarchy organized and facilitate better management of complex models. Models must be placed in collection to be able to be exported. \
+Meshy Blender Plugin utilizes the concept of Blender **collections** to organize 3D models in the scene hierarchy. Collections help to keep the model hierarchy organized and facilitate better management of complex models. Models must be placed in collection to be able to be exported. \
 More about Blender collections can be found at: \
 [https://docs.blender.org/manual/en/latest/scene_layout/collections/collections.html](https://docs.blender.org/manual/en/latest/scene_layout/collections/collections.html)
 
@@ -39,7 +39,7 @@ To export models stored in collection:
 2. Select the collection with the models you want to export.
 3. Right-click the collection and select **Export (*.meshy)** from the context menu.
 4. Choose a file name and location for the exported file in the export window.
-5. Optionally change export settings in the right section of the window (see below).
+5. Optionally change export settings in the right section of the window (see [Export settings](https://github.com/mechanistry/meshy/wiki/Meshy-Blender-Plugin-manual#export-settings) below).
 6. Click the **Export Collection** button to begin the export process.
 
 Meshy Blender Plugin also allows exporting multiple collections at the same time - this is called a “batch export”. Contents of each collection will be exported as a separate file and its name will be automatically inherited from the collection name. The export process for multiple collections is similar to exporting a single one:
@@ -49,7 +49,7 @@ Meshy Blender Plugin also allows exporting multiple collections at the same time
 3. Choose a target directory for the exported files in the export window.
 4. Click the **Export Collection** button to begin the export process.
 
-## Export settings:
+## Export settings
 
 There are several export options that user can change before export process:
 
