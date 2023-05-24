@@ -31,7 +31,7 @@ Mesh merging can be completely disabled during export by setting **Merge meshes*
 
 ## Slots
 
-Slots are special types of objects used to mark specific places (locations) within the building geometry. Those locations are then used by game logic to position characters according to slot position and rotation (e.g. when character visits a building and sits in a designated spot). Slots are usually an EMPTY Blender object type with name set according to pattern **#Slot#SlotName**. Slot name can vary depending on its purpose - most common slot names include:
+Slots are special types of objects used to mark specific places (locations) within the building geometry. Those locations are then used by game logic to position characters according to slot position and rotation (e.g. when character visits a building and sits in a designated spot). A slot is usually an EMPTY Blender object type with name set according to pattern **#Slot#SlotName**. Slot name can vary depending on its purpose - most common slot names include:
 
 * Entrance
 * Swimming
