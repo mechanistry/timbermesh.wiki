@@ -12,7 +12,7 @@ Meshy was originally designed and developed as a replacement for a standard FBX 
 * Each building mesh (Meshy) file should be named using the following pattern (where **meshy** is the file extension): **BuildingName.FractionName.Model.meshy**. This pattern is required for buildings to be loaded correctly in game.
 * A single model can be composed of many separate meshes (all within a single collection). They can be optionally combined into one mesh during the export process (see [Mesh merging](https://github.com/mechanistry/meshy/wiki/How-we-use-Meshy-in-Timberborn#mesh-merging) below).
 * Special elements (model parts) that **should not be merged** during export must contain a **#** (hash) prefix in their name. This will prevent those elements from being merged during export and will preserve their position in model hierarchy. For more information about model merging see [Mesh merging](https://github.com/mechanistry/meshy/wiki/How-we-use-Meshy-in-Timberborn#mesh-merging) below.
-* Slots must be named as **#Slot#SlotName** . This will ensure that each slot is easily identifiable and properly used by game logic (see [Slots](https://github.com/mechanistry/meshy/wiki/How-we-use-Meshy-in-Timberborn#slots) below).
+* Slots must be named as **#Slot#SlotName**. This will ensure that each slot is easily identifiable and properly used by game logic (see [Slots](https://github.com/mechanistry/meshy/wiki/How-we-use-Meshy-in-Timberborn#slots) below).
 * Materials attached to meshes must match the exact name of their respective materials in Unity (case sensitive). Attaching a material that does not exist in game will result in a game crash during the model loading process.
 
 ## Meshy Blender Plugin
