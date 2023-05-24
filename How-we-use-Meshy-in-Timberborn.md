@@ -67,7 +67,7 @@ Buildings and other environment objects:
 
 ## Technical guidelines
 
-* Number of draw calls for animated buildings should not exceed 3 (slightly more in special cases). Static buildings usually shouldn’t require more than one draw call (as long as they use standard shader).
+* Number of draw calls for animated buildings should not exceed 3 (slightly more in special cases). Static buildings usually shouldn’t require more than one draw call (as long as they use a standard shader).
 * Please keep poly count (per tile) within a reasonable range to avoid performance loss:
     * Less than 200 - **great**
     * 200 - 250 - **fine in most cases**
