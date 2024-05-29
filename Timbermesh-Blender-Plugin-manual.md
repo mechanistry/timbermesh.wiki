@@ -2,7 +2,7 @@
 
 Timbermesh Blender Plugin is a plugin for Blender that allows exporting Blender models to Timbermesh file format. This documentation will guide you through the installation process and usage of the plugin, as well as provide tips and best practices for exporting your models.
 
-Detailed information about Timbermesh file format can be found here: [https://github.com/mechanistry/meshy/wiki/Timbermesh-overview](https://github.com/mechanistry/meshy/wiki/Timbermesh-overview)
+Detailed information about Timbermesh file format can be found here: [https://github.com/mechanistry/timbermesh/wiki/Timbermesh-overview](https://github.com/mechanistry/timbermesh/wiki/Timbermesh-overview)
 
 ## Requirements
 
@@ -39,7 +39,7 @@ To export models stored in collection:
 2. Select the collection with the models you want to export.
 3. Right-click the collection and select **Export (*.timbermesh)** from the context menu.
 4. Choose a file name and location for the exported file in the export window.
-5. Optionally change export settings in the right section of the window (see [Export settings](https://github.com/mechanistry/meshy/wiki/Timbermesh-Blender-Plugin-manual#export-settings) below).
+5. Optionally change export settings in the right section of the window (see [Export settings](https://github.com/mechanistry/timbermesh/wiki/Timbermesh-Blender-Plugin-manual#export-settings) below).
 6. Click the **Export Collection** button to begin the export process.
 
 #### Batch export
@@ -55,13 +55,13 @@ Timbermesh Blender Plugin also allows exporting multiple collections at the same
 
 There are several export options that user can change before export process:
 
-* Merge meshes - when this option is checked the export process will try to merge all meshes into a single one (see [Mesh merging](https://github.com/mechanistry/meshy/wiki/Timbermesh-Blender-Plugin-manual#mesh-merging) below).
-* Single animation - this option will export single animation based on global scene frame range settings (for more details see [Animations](https://github.com/mechanistry/meshy/wiki/Timbermesh-Blender-Plugin-manual#animations) below).
-* Use vertex animations - when this option is checked the exporter will export animations using Vertex Animation Texture (VAT) system if possible (for more details see [Animations](https://github.com/mechanistry/meshy/wiki/Timbermesh-Blender-Plugin-manual#animations) below).
+* Merge meshes - when this option is checked the export process will try to merge all meshes into a single one (see [Mesh merging](https://github.com/mechanistry/timbermesh/wiki/Timbermesh-Blender-Plugin-manual#mesh-merging) below).
+* Single animation - this option will export single animation based on global scene frame range settings (for more details see [Animations](https://github.com/mechanistry/timbermesh/wiki/Timbermesh-Blender-Plugin-manual#animations) below).
+* Use vertex animations - when this option is checked the exporter will export animations using Vertex Animation Texture (VAT) system if possible (for more details see [Animations](https://github.com/mechanistry/timbermesh/wiki/Timbermesh-Blender-Plugin-manual#animations) below).
 
 ## Mesh merging
 
-By default Timbermesh Blender Plugin merges all model meshes into a single large mesh. All vertex attributes and material information are preserved during the merge process - resulting mesh is visually identical to its source. Merging process starts with the root objects and then traverses the hierarchy, merging children into their parent nodes recursively. User can skip merging individual objects by prepending their name with **#** (hash) sign. Such objects will be treated as **special** and the merging process will preserve them (and their meshes) in the resulting model hierarchy. It may be useful in situations where these objects must be accessed programmatically (e.g. from a game engine) or if someone wants to keep them separated for any other reason. It must also be noted that mesh animated by [Node animation](https://github.com/mechanistry/meshy/wiki/Timbermesh-Blender-Plugin-manual#node-animation) cannot be merged and its node should stay separated.
+By default Timbermesh Blender Plugin merges all model meshes into a single large mesh. All vertex attributes and material information are preserved during the merge process - resulting mesh is visually identical to its source. Merging process starts with the root objects and then traverses the hierarchy, merging children into their parent nodes recursively. User can skip merging individual objects by prepending their name with **#** (hash) sign. Such objects will be treated as **special** and the merging process will preserve them (and their meshes) in the resulting model hierarchy. It may be useful in situations where these objects must be accessed programmatically (e.g. from a game engine) or if someone wants to keep them separated for any other reason. It must also be noted that mesh animated by [Node animation](https://github.com/mechanistry/timbermesh/wiki/Timbermesh-Blender-Plugin-manual#node-animation) cannot be merged and its node should stay separated.
 
 Mesh merging can be completely disabled during export by switching off **Merge meshes** in settings.
 
@@ -93,7 +93,7 @@ Node Animation can be used on both **EMPTY** and **MESH** type objects.
 
 ## Support
 
-If you encounter any issues with the Timbermesh Blender Plugin please report them on the GitHub Discussions page ([https://github.com/mechanistry/meshy/discussions](https://github.com/mechanistry/meshy/discussions)).
+If you encounter any issues with the Timbermesh Blender Plugin please report them on the GitHub Discussions page ([https://github.com/mechanistry/timbermesh/discussions](https://github.com/mechanistry/timbermesh/discussions)).
 
 ## License
 
