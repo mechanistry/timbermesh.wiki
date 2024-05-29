@@ -22,11 +22,11 @@ Each node may contain:
 
 - Geometry (optional) - given as a list of meshes. All meshes are composed of vertices, triangles and (optional) material. Mesh vertices are defined as a collection of properties (e.g. position, color or normal vector) - where every mesh vertex has the same set of properties.
 
-- Animations (optional) - each node can be independently animated. Animation can either change node position/rotation/scale in space or modify node geometry (by changing various vertex properties). For more information about animations see [Animations](https://github.com/mechanistry/meshy/wiki/Timbermesh-overview#animations) below.
+- Animations (optional) - each node can be independently animated. Animation can either change node position/rotation/scale in space or modify node geometry (by changing various vertex properties). For more information about animations see [Animations](https://github.com/mechanistry/timbermesh/wiki/Timbermesh-overview#animations) below.
 
 ## Animations
 
-Timbermesh supports two types of animation: [Vertex Animation](https://github.com/mechanistry/meshy/wiki/Timbermesh-overview#vertex-animation) and [Node Animation](https://github.com/mechanistry/meshy/wiki/Timbermesh-overview#node-animation). Both of them are "snapshot animations", meaning that they do not use keyframe interpolation to calculate object shape during animation - instead for every animation frame they store a snapshot of all data required to animate a node (or its mesh) at given frame time. Those snapshots may be then interpolated for smooth movement.
+Timbermesh supports two types of animation: [Vertex Animation](https://github.com/mechanistry/timbermesh/wiki/Timbermesh-overview#vertex-animation) and [Node Animation](https://github.com/mechanistry/timbermesh/wiki/Timbermesh-overview#node-animation). Both of them are "snapshot animations", meaning that they do not use keyframe interpolation to calculate object shape during animation - instead for every animation frame they store a snapshot of all data required to animate a node (or its mesh) at given frame time. Those snapshots may be then interpolated for smooth movement.
 
 #### Vertex Animation
 
@@ -58,7 +58,7 @@ Node Animation
 
 ## Protocol buffer format
 
-This section contains a detailed description of each protocol buffer message used by Timbermesh file format. Raw definition compatible with Google proto3 format can be found here: [https://github.com/mechanistry/meshy/blob/main/proto/model.proto](https://github.com/mechanistry/meshy/blob/main/proto/model.proto).
+This section contains a detailed description of each protocol buffer message used by Timbermesh file format. Raw definition compatible with Google proto3 format can be found here: [https://github.com/mechanistry/timbermesh/blob/main/proto/model.proto](https://github.com/mechanistry/timbermesh/blob/main/proto/model.proto).
 
 More information about Google Protocol Buffers are available in official documentation and can be found at: [https://protobuf.dev/programming-guides/proto3/](https://protobuf.dev/programming-guides/proto3/).
 
@@ -98,7 +98,7 @@ All string literals within a file are case sensitive and should be encoded in UT
     * rotation - Node rotation relative to its parent node (or in global model space if node is a root) during this animation frame.
     * scale - Node scale relative to its parent node (or in global model space if node is a root) during this animation frame.
 * **VertexProperty**
-    * name - Property name that reflects what type of vertex attribute this property refers to. There are several standard names reserved for default mesh representation (see [Predefined vertex properties](https://github.com/mechanistry/meshy/wiki/Timbermesh-overview#predefined-vertex-properties) below), but users can also use their own (e.g. when adding custom properties).
+    * name - Property name that reflects what type of vertex attribute this property refers to. There are several standard names reserved for default mesh representation (see [Predefined vertex properties](https://github.com/mechanistry/timbermesh/wiki/Timbermesh-overview#predefined-vertex-properties) below), but users can also use their own (e.g. when adding custom properties).
     * scalarType - Scalar type of single value component. By default it is SCALAR_TYPE_UNSPECIFIED and must be set to one of values:
         * SCALAR_TYPE_UNSIGNED_BYTE (8 bit unsigned byte value)
         * SCALAR_TYPE_UNSIGNED_INT (32 bit unsigned integer value)
