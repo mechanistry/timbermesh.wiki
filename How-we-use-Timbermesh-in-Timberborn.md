@@ -10,21 +10,21 @@ Timbermesh was originally designed and developed as a replacement for a standard
 * Single Blender file may contain several different models (e.g. buildings).
 * Each collection should be named using the following pattern: **BuildingName.FactionName**. This will help ensure that each building is easily identifiable within the scene.
 * Each building mesh (Timbermesh) file should be named using the following pattern (where **timbermesh** is the file extension): **BuildingName.FactionName.Model.timbermesh**. This pattern is required for buildings to be loaded correctly in game.
-* A single model can be composed of many separate meshes (all within a single collection). They can be optionally combined into one mesh during the export process (see [Mesh merging](https://github.com/mechanistry/meshy/wiki/How-we-use-Timbermesh-in-Timberborn#mesh-merging) below).
-* Special elements (model parts) that **should not be merged** during export must contain a **#** (hash) prefix in their name. This will prevent those elements from being merged during export and will preserve their position in model hierarchy. For more information about model merging see [Mesh merging](https://github.com/mechanistry/meshy/wiki/How-we-use-Timbermesh-in-Timberborn#mesh-merging) below.
-* Slots must be named as **#Slot#SlotName**. This will ensure that each slot is easily identifiable and properly used by game logic (see [Slots](https://github.com/mechanistry/meshy/wiki/How-we-use-Timbermesh-in-Timberborn#slots) below).
+* A single model can be composed of many separate meshes (all within a single collection). They can be optionally combined into one mesh during the export process (see [Mesh merging](https://github.com/mechanistry/timbermesh/wiki/How-we-use-Timbermesh-in-Timberborn#mesh-merging) below).
+* Special elements (model parts) that **should not be merged** during export must contain a **#** (hash) prefix in their name. This will prevent those elements from being merged during export and will preserve their position in model hierarchy. For more information about model merging see [Mesh merging](https://github.com/mechanistry/timbermesh/wiki/How-we-use-Timbermesh-in-Timberborn#mesh-merging) below.
+* Slots must be named as **#Slot#SlotName**. This will ensure that each slot is easily identifiable and properly used by game logic (see [Slots](https://github.com/mechanistry/timbermesh/wiki/How-we-use-Timbermesh-in-Timberborn#slots) below).
 * Materials attached to meshes must match the exact name of their respective materials in Unity (case sensitive). Attaching a material that does not exist in game will result in a game crash during the model loading process.
 
 ## Timbermesh Blender Plugin
 
-All models must be exported into Timbermesh format using the **Timbermesh Blender Plugin**. Detailed instructions on how to use this plugin can be found [here](https://github.com/mechanistry/meshy/wiki/Timbermesh-Blender-Plugin-manual).
+All models must be exported into Timbermesh format using the **Timbermesh Blender Plugin**. Detailed instructions on how to use this plugin can be found [here](https://github.com/mechanistry/timbermesh/wiki/Timbermesh-Blender-Plugin-manual).
 
 ## Mesh merging
 
 By default Timbermesh Blender Exporter merges all model meshes into a single large mesh. This way objects (e.g. buildings) can be created from many smaller reusable parts and still require less draw calls during rendering. The user can skip merging individual objects by prepending their name with **#** (hash) sign. Such objects will be treated as **special** and the merging process will preserve them (and their meshes) in the resulting model hierarchy. In Timberborn this is generally used in three cases:
 
-* Slots (see [Slots](https://github.com/mechanistry/meshy/wiki/How-we-use-Timbermesh-in-Timberborn#slots) below).
-* Model parts animated by Node Animations (see [Animations](https://github.com/mechanistry/meshy/wiki/How-we-use-Timbermesh-in-Timberborn#animations) below) - buildings or character attachment points.
+* Slots (see [Slots](https://github.com/mechanistry/timbermesh/wiki/How-we-use-Timbermesh-in-Timberborn#slots) below).
+* Model parts animated by Node Animations (see [Animations](https://github.com/mechanistry/timbermesh/wiki/How-we-use-Timbermesh-in-Timberborn#animations) below) - buildings or character attachment points.
 * Elements that must be accessed or controlled (e.g. scaled or moved) programmatically in game - by skipping the merging process they are preserved within model hierarchy and can be referenced as separate objects.
 
 Mesh merging can be completely disabled during export by setting **Merge meshes** in settings to off.
@@ -42,7 +42,7 @@ In case of several slots of the same type they can have different name postfixes
 
 ## Animations
 
-Detailed technical information about animation export can be found in the Timbermesh Blender Plugin manual [here](https://github.com/mechanistry/meshy/wiki/Timbermesh-Blender-Plugin-manual). When exporting Timberborn compatible models a few additional rules should be followed:
+Detailed technical information about animation export can be found in the Timbermesh Blender Plugin manual [here](https://github.com/mechanistry/timbermesh/wiki/Timbermesh-Blender-Plugin-manual). When exporting Timberborn compatible models a few additional rules should be followed:
 
 * For **characters** all animations should be divided into Blender actions. Each action will result in a separate animation ready to be use in the animator controller (with given name, FPS rate and frame range).
 * Same rule can also apply to **buildings**, but as they usually have only one looped animation there’s no need to keep it as a specific action. When using a **Single animation** setting, the export process will create a single "Default" animation - its FPS rate, start and end frame will be taken from Blender global scene settings. This default animation will then be used by all building animation controllers.
